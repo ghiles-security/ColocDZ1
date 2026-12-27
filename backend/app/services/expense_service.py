@@ -90,6 +90,70 @@ class ExpenseService:
         self._db.commit()
         return expense
 
+    def update(self, group_id: int, actor_id: int, expense_id: int, data: ExpenseIn) -> Expense:
+        self._groups.require_member(group_id, actor_id)
+        existing = self._expenses.find_in_group(group_id, expense_id)
+        if existing is None:
+            raise NotFoundError("Dépense introuvable dans ce groupe.")
+
+        original = parse_centimes(data.original_amount)
+        if original == 0:
+            raise DomainValidationError("Le montant doit être strictement supérieur à 0.")
+
+        # On garde le taux d'origine si la devise ne change pas et aucun taux manuel n'est fourni.
+        keep_rate = (
+            existing.original_currency == data.original_currency and data.manual_rate is None
+        )
+        fetched_rate = (
+            None if keep_rate else self._rates.get_rate(data.original_currency, data.manual_rate)
+        )
+
+        _, member = self._groups.require_member(group_id, actor_id, lock=True)
+        expense = self._expenses.find_in_group(group_id, expense_id)
+        if expense is None:
+            raise NotFoundError("Dépense introuvable dans ce groupe.")
+
+        if member.role is not MemberRole.OWNER and actor_id not in (
+            expense.created_by_user_id,
+            expense.paid_by_user_id,
+        ):
+            raise PermissionDeniedError(
+                "Seul le payeur, l'auteur de la dépense ou le créateur du groupe "
+                "peut la modifier."
+            )
+
+        member_ids = [m.user_id for m in self._groups.list_members(group_id)]
+        if data.paid_by_user_id not in member_ids:
+            raise DomainValidationError("Le payeur doit être membre du groupe.")
+
+        if fetched_rate is not None:
+            expense.exchange_rate_micros = fetched_rate.rate_micros
+            expense.rate_source = fetched_rate.rate_source
+            expense.rate_date = fetched_rate.rate_date
+
+        total = convert_to_dzd(original, expense.exchange_rate_micros)
+
+        expense.paid_by_user_id = data.paid_by_user_id
+        expense.description = data.description
+        expense.category = data.category
+        expense.original_currency = data.original_currency
+        expense.original_amount_centimes = original
+        expense.amount_dzd_centimes = total
+        expense.split_mode = data.split_mode
+        expense.expense_date = data.expense_date
+
+        new_shares = [
+            ExpenseShare(
+                user_id=share.user_id,
+                share_dzd_centimes=share.share_dzd_centimes,
+                percentage_bps=share.percentage_bps,
+            )
+            for share in compute_shares(data, total, member_ids)
+        ]
+        self._expenses.replace_shares(expense, new_shares)
+        self._db.commit()
+        return expense
+
     def delete(self, group_id: int, actor_id: int, expense_id: int) -> None:
         _, member = self._groups.require_member(group_id, actor_id, lock=True)
         expense = self._expenses.find_in_group(group_id, expense_id)

@@ -33,6 +33,14 @@ class ExpenseRepository:
         self._db.flush()
         return expense
 
+    def replace_shares(self, expense: Expense, shares: list[ExpenseShare]) -> Expense:
+        """Remplace les parts existantes d'une dépense dans la même transaction."""
+        expense.shares.clear()
+        self._db.flush()
+        expense.shares.extend(shares)
+        self._db.flush()
+        return expense
+
     def delete(self, expense: Expense) -> None:
         self._db.delete(expense)
         self._db.flush()
