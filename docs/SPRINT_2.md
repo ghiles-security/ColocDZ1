@@ -19,8 +19,8 @@
 
 | Membre | Tâches | Preuves (PR, commits) |
 |---|---|---|
-| `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
-| `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
+| Axcel HAMADOUCHE (Backend) | Simplification des dettes (`EXACT_LIMIT = 12`), règlements avec verrou anti-concurrence, route `PUT` modifier une dépense, mise à jour UML, tests limites des 12 soldes, relecture `ADR-01`/`ADR-02` | Branches fusionnées : `feat/api-edit-expense` (`dc7347e`), `docs/uml-edit-expense` (`4c91496`), `test/debt-limits` (`81fbe3d`) |
+| Rania SAIDI (Frontend) | Filtre des règlements par état, bouton et formulaire pour modifier une dépense, total des dépenses affichées, correction mobile et thème sombre | PR #6, #7, #8 et #9 |
 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
 
 ## Obstacles
@@ -28,11 +28,11 @@
 - Une dette pouvait être remboursée deux fois, ou au-delà de son montant.
 - Trois parts de 33,33 % totalisent 99,99 % et étaient refusées.
 - L'algorithme glouton proposait parfois un virement de trop.
-- `[À COMPLÉTER : autres obstacles vécus par l'équipe]`
+- Dans le formulaire de dépense, l’icône du calendrier était presque invisible en thème sombre et le bouton « Pourcentages » était coupé sur téléphone.
 
 ## Changement de Cap et Leçons Apprises
 
 - **Changement de cap** : la première version (Express et SQLite) ne respectait pas le sujet. Le backend a été réécrit en Python avec PostgreSQL, en gardant le frontend.
 - **Leçon** : comparer les choix techniques au cahier des charges dès la première semaine aurait évité cette réécriture.
 - **Leçon** : un contrôle dans l'interface ne suffit pas. Seul un verrou en base empêche deux demandes simultanées de passer.
-- `[À COMPLÉTER : leçon de l'équipe]`
+- **Leçon** : tester chaque écran sur téléphone et en thème sombre avant de l’envoyer, pas seulement sur ordinateur.
