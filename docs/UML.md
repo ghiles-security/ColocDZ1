@@ -133,7 +133,10 @@ classDiagram
   Expense "1" *-- "1..*" ExpenseShare : répartie en
   User "1" <-- "0..*" Expense : payée par
   User "1" <-- "0..*" ExpenseShare : due par
-  User "2" <-- "0..*" Settlement : de, vers
+  User "2" <-- "0..*" Settlement : de, vers  
+  User "1" <-- "0..*" Expense : saisie par
+  User "1" <-- "0..*" Settlement : proposé par
+  User "0..1" <-- "0..*" Settlement : confirmé par
   ExpenseService ..> Expense : crée
   ExpenseService ..> ExchangeRateService : utilise
   SettlementService ..> Settlement : gère
