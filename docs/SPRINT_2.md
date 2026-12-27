@@ -19,7 +19,7 @@
 
 | Membre | Tâches | Preuves (PR, commits) |
 |---|---|---|
-| `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
+| Axcel HAMADOUCHE (Backend) | Simplification des dettes (`EXACT_LIMIT = 12`), règlements avec verrou anti-concurrence, route `PUT` modifier une dépense, mise à jour UML, tests limites des 12 soldes, relecture `ADR-01`/`ADR-02` | Branches fusionnées : `feat/api-edit-expense` (`dc7347e`), `docs/uml-edit-expense` (`4c91496`), `test/debt-limits` (`81fbe3d`) |
 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
 
