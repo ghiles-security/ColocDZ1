@@ -42,6 +42,21 @@ def create_expense(
     return ExpenseCreatedOut(expense=ExpenseOut.model_validate(expense))
 
 
+@router.put(
+    "/groups/{group_id}/expenses/{expense_id}",
+    summary="Modifier une dépense partagée",
+)
+def update_expense(
+    group_id: PathId,
+    expense_id: PathId,
+    data: ExpenseIn,
+    user: CurrentUser,
+    service: ExpenseServiceDep,
+) -> ExpenseCreatedOut:
+    expense = service.update(group_id, user.id, expense_id, data)
+    return ExpenseCreatedOut(expense=ExpenseOut.model_validate(expense))
+
+
 @router.delete("/groups/{group_id}/expenses/{expense_id}", summary="Supprimer une dépense")
 def delete_expense(
     group_id: PathId, expense_id: PathId, user: CurrentUser, service: ExpenseServiceDep
