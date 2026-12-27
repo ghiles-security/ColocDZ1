@@ -20,7 +20,7 @@
 | Membre | Tâches | Preuves (PR, commits) |
 |---|---|---|
 | Axcel HAMADOUCHE (Backend) | Simplification des dettes (`EXACT_LIMIT = 12`), règlements avec verrou anti-concurrence, route `PUT` modifier une dépense, mise à jour UML, tests limites des 12 soldes, relecture `ADR-01`/`ADR-02` | Branches fusionnées : `feat/api-edit-expense` (`dc7347e`), `docs/uml-edit-expense` (`4c91496`), `test/debt-limits` (`81fbe3d`) |
-| Rania SAIDI (Frontend) | Filtre des règlements par état, bouton et formulaire pour modifier une dépense, total des dépenses affichées, correction mobile et thème sombre | PR [#6](https://github.com/ghiles-security/ColocDZ1/pull/6), [#7](https://github.com/ghiles-security/ColocDZ1/pull/7), [#8](https://github.com/ghiles-security/ColocDZ1/pull/8) et [#9](https://github.com/ghiles-security/ColocDZ1/pull/9) |
+| Rania SAIDI (Frontend) | **Écrans (React, TypeScript, Tailwind CSS)** : filtre des règlements par état (`SettlementsTab.tsx`), bouton crayon et formulaire prérempli pour modifier une dépense (`ExpenseModal.tsx`), appel `PUT` vers l’API (`apiClient.ts`), correction mobile et thème sombre (`index.css`). **Tests** : deux tests Vitest du filtre, parcours Playwright complété | PR [#6](https://github.com/ghiles-security/ColocDZ1/pull/6), [#7](https://github.com/ghiles-security/ColocDZ1/pull/7) et [#9](https://github.com/ghiles-security/ColocDZ1/pull/9) |
 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
 
 ## Obstacles

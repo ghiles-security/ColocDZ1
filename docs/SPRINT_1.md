@@ -19,7 +19,7 @@
 | Membre | Tâches | Preuves (PR, commits) |
 |---|---|---|
 | Axcel HAMADOUCHE (Backend) | Structure de l'API (3 couches), vérification UML séquence et activité, authentification JWT/bcrypt et rôles, dépenses en centimes entiers, taux de change Frankfurter (cache 6 h, délai 4 s) | Code socle backend vérifié, `/docs` validé, `docs/UML.md` (diagrammes 3 et 5) |
-| Rania SAIDI (Frontend) | Comparaison des diagrammes UML « cas d’utilisation » et « états » avec les écrans et le code, ajout des deux actions manquantes | PR [#10](https://github.com/ghiles-security/ColocDZ1/pull/10) |
+| Rania SAIDI (Frontend) | **Écrans (React, TypeScript, Tailwind CSS)** : nombre et total des dépenses affichées, calculés en centimes entiers, mis à jour selon la recherche et la catégorie, en français et en arabe (`ExpensesTab.tsx`). **UML** : comparaison des diagrammes « cas d’utilisation » et « états » avec les écrans, ajout des deux actions manquantes | PR [#8](https://github.com/ghiles-security/ColocDZ1/pull/8) et [#10](https://github.com/ghiles-security/ColocDZ1/pull/10) |
 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
 
 ## Obstacles
