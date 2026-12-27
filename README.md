@@ -1,18 +1,18 @@
 # ColocDZ
 
-[![CI](https://github.com/A_COMPLETER_PROPRIETAIRE/A_COMPLETER_DEPOT/actions/workflows/ci.yml/badge.svg)](https://github.com/A_COMPLETER_PROPRIETAIRE/A_COMPLETER_DEPOT/actions/workflows/ci.yml)
+[![CI](https://github.com/ghiles-security/ColocDZ1/actions/workflows/ci.yml/badge.svg)](https://github.com/ghiles-security/ColocDZ1/actions/workflows/ci.yml)
 
 Application web pour colocataires et groupes d'étudiants : noter les dépenses communes, convertir les devises en dinars et savoir **qui doit combien à qui, en un minimum de virements**.
 
 ## Équipe et liens
 
-> ⚠️ **À compléter par l'équipe avant le rendu.** Remplacer aussi les deux valeurs `A_COMPLETER` du badge ci-dessus.
+> Les liens seront ajoutés après la mise en ligne.
 
 | | |
 |---|---|
-| Membre 1 | `[À COMPLÉTER : nom, rôle]` |
-| Membre 2 | `[À COMPLÉTER : nom, rôle]` |
-| Membre 3 | `[À COMPLÉTER : nom, rôle]` |
+| Said Aghiles BENMOUMENE | Base de données, tests et mise en ligne |
+| Axcel HAMADOUCHE | Backend |
+| Rania SAIDI | Frontend |
 | Application (Vercel) | `[À COMPLÉTER : URL]` |
 | API (Render) | `[À COMPLÉTER : URL]` |
 | Documentation de l'API | `[À COMPLÉTER : URL de l'API]/docs` |
