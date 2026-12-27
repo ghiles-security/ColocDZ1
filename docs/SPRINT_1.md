@@ -19,7 +19,7 @@
 | Membre | Tâches | Preuves (PR, commits) |
 |---|---|---|
 | Axcel HAMADOUCHE (Backend) | Structure de l'API (3 couches), vérification UML séquence et activité, authentification JWT/bcrypt et rôles, dépenses en centimes entiers, taux de change Frankfurter (cache 6 h, délai 4 s) | Code socle backend vérifié, `/docs` validé, `docs/UML.md` (diagrammes 3 et 5) |
-| Rania SAIDI (Frontend) | Écran des dépenses (nombre et total en centimes entiers, selon la recherche et la catégorie), textes en français et en arabe, vérification UML cas d’utilisation et états, ajout des actions « Modifier » et « Supprimer une dépense » | Branches fusionnées : `feat/ui-expenses-total` (`640fddd`), `docs/uml-frontend` (`f62b5e7`) |
+| Rania SAIDI (Frontend) | Prise en main du code de départ (structure du site, connexion, groupes et membres, formulaire et liste des dépenses), ajout du total des dépenses (en centimes entiers, selon la recherche et la catégorie), textes en français et en arabe, vérification UML cas d’utilisation et états, ajout des actions « Modifier » et « Supprimer une dépense » | Branches fusionnées : `feat/ui-expenses-total` (`640fddd`), `docs/uml-frontend` (`f62b5e7`) |
 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
 
 ## Obstacles
