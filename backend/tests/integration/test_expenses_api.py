@@ -155,3 +155,39 @@ def test_query_count_does_not_grow_with_data(flat, path) -> None:
         flat.propose(flat.karim, flat.amine, "1")
     flat.amine.post("/groups", {"name": "Autre groupe"})
     assert count_queries() == baseline
+
+
+def test_edit_expense_recalculates_shares(flat) -> None:
+    created = flat.spend(flat.sara, "300").json()["expense"]
+    path = f"{flat.path}/expenses/{created['id']}"
+    payload = {
+        "description": "Courses modifiées",
+        "originalAmount": "600",
+        "originalCurrency": "DZD",
+        "expenseDate": created["expenseDate"],
+        "paidByUserId": flat.sara.id,
+        "participantUserIds": [flat.amine.id, flat.sara.id, flat.karim.id],
+        "splitMode": "EQUAL",
+    }
+    response = flat.sara.put(path, json=payload)
+    assert response.status_code == 200, response.text
+    updated = response.json()["expense"]
+    assert updated["description"] == "Courses modifiées"
+    assert [s["shareDzdCentimes"] for s in updated["shares"]] == [20_000, 20_000, 20_000]
+    assert sum(flat.nets().values()) == 0
+
+
+def test_edit_expense_permissions_and_not_found(flat) -> None:
+    created = flat.spend(flat.sara, "300").json()["expense"]
+    path = f"{flat.path}/expenses/{created['id']}"
+    payload = {
+        "description": "Test droits",
+        "originalAmount": "300",
+        "originalCurrency": "DZD",
+        "expenseDate": created["expenseDate"],
+        "paidByUserId": flat.sara.id,
+        "participantUserIds": [flat.amine.id, flat.sara.id, flat.karim.id],
+        "splitMode": "EQUAL",
+    }
+    assert flat.karim.put(path, json=payload).status_code == 403
+    assert flat.sara.put(f"{flat.path}/expenses/999999", json=payload).status_code == 404
