@@ -25,10 +25,10 @@
 ## Obstacles
 
 - 10 000 DA partagés en 3 : 3 × 3 333,33 = 9 999,99. Il manquait un centime.
-- `[À COMPLÉTER : autres obstacles vécus par l'équipe]`
+- Le diagramme des cas d’utilisation oubliait deux actions présentes à l’écran : modifier et supprimer une dépense.
 
 ## Changement de Cap et Leçons Apprises
 
 - **Changement de cap** : abandon des nombres décimaux flottants au profit de centimes entiers.
 - **Leçon** : écrire d'abord le test « la somme des parts égale le total » révèle vite les erreurs d'arrondi.
-- `[À COMPLÉTER : leçon de l'équipe]`
+- **Leçon** : mettre à jour les diagrammes en même temps que le code évite les écarts entre la documentation et le site.
