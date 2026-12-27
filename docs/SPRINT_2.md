@@ -20,7 +20,7 @@
 | Membre | Tâches | Preuves (PR, commits) |
 |---|---|---|
 | Axcel HAMADOUCHE (Backend) | Simplification des dettes (`EXACT_LIMIT = 12`), règlements avec verrou anti-concurrence, route `PUT` modifier une dépense, mise à jour UML, tests limites des 12 soldes, relecture `ADR-01`/`ADR-02` | Branches fusionnées : `feat/api-edit-expense` (`dc7347e`), `docs/uml-edit-expense` (`4c91496`), `test/debt-limits` (`81fbe3d`) |
-| Rania SAIDI (Frontend) | Filtre des règlements par état, bouton et formulaire pour modifier une dépense, total des dépenses affichées, correction mobile et thème sombre | PR #6, #7, #8 et #9 |
+| Rania SAIDI (Frontend) | Filtre des règlements par état (4 boutons, 2 tests Vitest), écran pour modifier une dépense (formulaire prérempli, appel `PUT`), parcours Playwright complété, affichage mobile, thème sombre | Branches fusionnées : `feat/ui-settlements` (`2294660`), `feat/ui-edit-expense` (`6c4ad05`), `feat/ui-responsive` (`9ba9952`) |
 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
 
 ## Obstacles
