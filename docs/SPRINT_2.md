@@ -20,17 +20,8 @@
 | Membre | Tâches | Preuves (PR, commits) |
 |---|---|---|
 | Axcel HAMADOUCHE (Backend) | Simplification des dettes (`EXACT_LIMIT = 12`), règlements avec verrou anti-concurrence, route `PUT` modifier une dépense, mise à jour UML, tests limites des 12 soldes, relecture `ADR-01`/`ADR-02` | Branches fusionnées : `feat/api-edit-expense` (`dc7347e`), `docs/uml-edit-expense` (`4c91496`), `test/debt-limits` (`81fbe3d`) |
-| Rania SAIDI (Frontend) | Filtre des règlements, modification d’une dépense, mobile et thème sombre | PR [#6](https://github.com/ghiles-security/ColocDZ1/pull/6), [#7](https://github.com/ghiles-security/ColocDZ1/pull/7), [#9](https://github.com/ghiles-security/ColocDZ1/pull/9) |
+| Rania SAIDI (Frontend) | Filtre des règlements par état (4 boutons, 2 tests Vitest), écran pour modifier une dépense (formulaire prérempli, appel `PUT`), parcours Playwright complété, affichage mobile, thème sombre | Branches fusionnées : `feat/ui-settlements` (`2294660`), `feat/ui-edit-expense` (`6c4ad05`), `feat/ui-responsive` (`9ba9952`) |
 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
-
-### Détail du frontend (Rania SAIDI)
-
-| Tâche | Travail réalisé | Fichier | Preuve |
-|---|---|---|---|
-| Filtre des règlements | Quatre boutons : Tous, En attente, Confirmés, Annulés, avec deux tests | `SettlementsTab.tsx` | [#6](https://github.com/ghiles-security/ColocDZ1/pull/6) |
-| Modifier une dépense | Un bouton crayon ouvre le formulaire déjà rempli | `ExpenseModal.tsx` | [#7](https://github.com/ghiles-security/ColocDZ1/pull/7) |
-| Mobile | Les boutons du formulaire passent à la ligne sur petit écran | `ExpenseModal.tsx` | [#9](https://github.com/ghiles-security/ColocDZ1/pull/9) |
-| Thème sombre | L’icône du calendrier est maintenant visible | `index.css` | [#9](https://github.com/ghiles-security/ColocDZ1/pull/9) |
 
 ## Obstacles
 

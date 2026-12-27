@@ -19,15 +19,8 @@
 | Membre | Tâches | Preuves (PR, commits) |
 |---|---|---|
 | Axcel HAMADOUCHE (Backend) | Structure de l'API (3 couches), vérification UML séquence et activité, authentification JWT/bcrypt et rôles, dépenses en centimes entiers, taux de change Frankfurter (cache 6 h, délai 4 s) | Code socle backend vérifié, `/docs` validé, `docs/UML.md` (diagrammes 3 et 5) |
-| Rania SAIDI (Frontend) | Total des dépenses, diagrammes UML 1 et 4 | PR [#8](https://github.com/ghiles-security/ColocDZ1/pull/8), [#10](https://github.com/ghiles-security/ColocDZ1/pull/10) |
+| Rania SAIDI (Frontend) | Écran des dépenses (nombre et total en centimes entiers, selon la recherche et la catégorie), textes en français et en arabe, vérification UML cas d’utilisation et états, ajout des actions « Modifier » et « Supprimer une dépense » | Branches fusionnées : `feat/ui-expenses-total` (`640fddd`), `docs/uml-frontend` (`f62b5e7`) |
 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
-
-### Détail du frontend (Rania SAIDI)
-
-| Tâche | Travail réalisé | Fichier | Preuve |
-|---|---|---|---|
-| Total des dépenses | Affiche le nombre et le total des dépenses, selon la recherche et la catégorie, en français et en arabe | `ExpensesTab.tsx` | [#8](https://github.com/ghiles-security/ColocDZ1/pull/8) |
-| Diagrammes UML 1 et 4 | Comparaison avec les écrans, ajout de « Modifier » et « Supprimer une dépense » | `UML.md` | [#10](https://github.com/ghiles-security/ColocDZ1/pull/10) |
 
 ## Obstacles
 
