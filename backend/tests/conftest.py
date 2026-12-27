@@ -108,6 +108,9 @@ class Actor:
     def post(self, path: str, json: object):  # type: ignore[no-untyped-def]
         return self.request("POST", path, json)
 
+    def put(self, path: str, json: object):  # type: ignore[no-untyped-def]
+        return self.request("PUT", path, json)
+
     def patch(self, path: str, json: object):  # type: ignore[no-untyped-def]
         return self.request("PATCH", path, json)
 
