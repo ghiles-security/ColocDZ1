@@ -28,11 +28,11 @@
 - Une dette pouvait être remboursée deux fois, ou au-delà de son montant.
 - Trois parts de 33,33 % totalisent 99,99 % et étaient refusées.
 - L'algorithme glouton proposait parfois un virement de trop.
-- `[À COMPLÉTER : autres obstacles vécus par l'équipe]`
+- Dans le formulaire de dépense, l’icône du calendrier était presque invisible en thème sombre et le bouton « Pourcentages » était coupé sur téléphone.
 
 ## Changement de Cap et Leçons Apprises
 
 - **Changement de cap** : la première version (Express et SQLite) ne respectait pas le sujet. Le backend a été réécrit en Python avec PostgreSQL, en gardant le frontend.
 - **Leçon** : comparer les choix techniques au cahier des charges dès la première semaine aurait évité cette réécriture.
 - **Leçon** : un contrôle dans l'interface ne suffit pas. Seul un verrou en base empêche deux demandes simultanées de passer.
-- `[À COMPLÉTER : leçon de l'équipe]`
+- **Leçon** : tester chaque écran sur téléphone et en thème sombre avant de l’envoyer, pas seulement sur ordinateur.
