@@ -21,6 +21,10 @@
       color 180ms ease;
   }
 
+  html.dark {
+    color-scheme: dark;
+  }
+
   html.dark body {
     background-color: #060b0a;
     color: #eef3f1;

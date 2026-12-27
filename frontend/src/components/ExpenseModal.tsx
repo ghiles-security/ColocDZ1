@@ -457,7 +457,7 @@ export function ExpenseModal({ groupId, members, expense, onClose, onSaved }: Ex
               <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
                 {tr('Mode de répartition', 'طريقة التقسيم')}
               </span>
-              <div className="flex items-center gap-1 p-1 bg-slate-100 dark:bg-white/[0.06] border border-slate-200/60 dark:border-white/10 rounded-xl">
+              <div className="flex flex-wrap items-center gap-1 p-1 bg-slate-100 dark:bg-white/[0.06] border border-slate-200/60 dark:border-white/10 rounded-xl">
                 {(
                   [
                     ['EQUAL', tr('Parts égales', 'حصص متساوية')],
