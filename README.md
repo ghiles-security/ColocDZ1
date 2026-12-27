@@ -116,3 +116,8 @@ docs/                 UML, ADR, déploiement, sprints, conformité, soutenance
 ## Documentation
 
 [UML (6 diagrammes)](docs/UML.md) · [Décisions d'architecture](docs/ADR.md) · [Déploiement](docs/DEPLOYMENT.md) · [Sprint 1](docs/SPRINT_1.md) · [Sprint 2](docs/SPRINT_2.md) · [Conformité au sujet](docs/CONFORMITE.md) · [Préparer la soutenance](docs/SOUTENANCE.md)
+
+## Déploiement
+- Frontend (Vercel) : https://colocdz-silk.vercel.app
+- Backend (Render) : https://colocdz.onrender.com
+- Documentation API : https://colocdz.onrender.com/docs
