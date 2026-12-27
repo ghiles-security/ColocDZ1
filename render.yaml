@@ -1,0 +1,19 @@
+# Blueprint Render : https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: colocdz-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: alembic upgrade head && python -m app.db.seed && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: DATABASE_URL # URL Neon, à saisir dans le tableau de bord
+        sync: false
+      - key: ALLOWED_ORIGINS # URL Vercel, à saisir dans le tableau de bord
+        sync: false
+      - key: JWT_SECRET # généré une seule fois, puis conservé par Render
+        generateValue: true

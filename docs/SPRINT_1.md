@@ -1,0 +1,34 @@
+# Sprint 1 (semaines 1 et 2)
+
+> ⚠️ Les passages `[À COMPLÉTER]` doivent être remplis par l'équipe, à partir de ce qui s'est réellement passé.
+
+## Objectifs
+
+- Valider la conception : cas d'utilisation, modèle de données, premiers diagrammes.
+- Mettre en place l'authentification, les groupes et les membres.
+- Construire le calcul exact des montants.
+
+## Résultats
+
+- Authentification JWT, mots de passe hachés avec bcrypt, gestion des groupes et des membres.
+- Partages égaux, exacts et en pourcentages, en centimes entiers.
+- Interface React et premiers tests.
+
+## Tâches par membre
+
+| Membre | Tâches | Preuves (PR, commits) |
+|---|---|---|
+| `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
+| `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
+| `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
+
+## Obstacles
+
+- 10 000 DA partagés en 3 : 3 × 3 333,33 = 9 999,99. Il manquait un centime.
+- `[À COMPLÉTER : autres obstacles vécus par l'équipe]`
+
+## Changement de Cap et Leçons Apprises
+
+- **Changement de cap** : abandon des nombres décimaux flottants au profit de centimes entiers.
+- **Leçon** : écrire d'abord le test « la somme des parts égale le total » révèle vite les erreurs d'arrondi.
+- `[À COMPLÉTER : leçon de l'équipe]`
