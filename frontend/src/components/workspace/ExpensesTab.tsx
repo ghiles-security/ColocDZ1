@@ -1,4 +1,4 @@
-import { ChevronDown, Plus, Search, Trash2 } from 'lucide-react';
+import { ChevronDown, Pencil, Plus, Search, Trash2 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useMemo, useState } from 'react';
 import { useAuthenticatedUser } from '../../contexts/AuthContext.tsx';
@@ -13,10 +13,11 @@ import { LuminousButton } from '../MotionPrimitives.tsx';
 interface ExpensesTabProps {
   groupDetail: GroupDetailResponse;
   onCreateExpense: () => void;
+  onEditExpense: (expense: ExpenseItem) => void;
 }
 
 /** Liste des dépenses, avec recherche, filtre par catégorie et détail des parts. */
-export function ExpensesTab({ groupDetail, onCreateExpense }: ExpensesTabProps) {
+export function ExpensesTab({ groupDetail, onCreateExpense, onEditExpense }: ExpensesTabProps) {
   const { locale, t, tr } = usePreferences();
   const user = useAuthenticatedUser();
   const { isOwner, refresh } = useGroups();
@@ -148,7 +149,7 @@ export function ExpensesTab({ groupDetail, onCreateExpense }: ExpensesTabProps) 
         <div className="divide-y divide-slate-200 dark:divide-white/10">
           {filteredExpenses.map((exp, idx) => {
             const isExpanded = expandedId === exp.id;
-            const canDelete =
+            const canManage =
               isOwner || exp.paidByUserId === user.id || exp.createdByUserId === user.id;
 
             return (
@@ -226,18 +227,31 @@ export function ExpensesTab({ groupDetail, onCreateExpense }: ExpensesTabProps) 
                       </button>
                     </div>
 
-                    {canDelete && (
-                      <motion.button
-                        type="button"
-                        whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
-                        whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
-                        disabled={deletingId === exp.id}
-                        onClick={() => void handleDelete(exp)}
-                        aria-label={tr(`Supprimer ${exp.description}`, `حذف ${exp.description}`)}
-                        className="p-2 text-slate-400 hover:text-rose-700 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-lg transition-colors"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </motion.button>
+                    {canManage && (
+                      <div className="flex items-center gap-1">
+                        <motion.button
+                          type="button"
+                          whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
+                          whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+                          disabled={deletingId === exp.id}
+                          onClick={() => onEditExpense(exp)}
+                          aria-label={tr(`Modifier ${exp.description}`, `تعديل ${exp.description}`)}
+                          className="p-2 text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 rounded-lg transition-colors"
+                        >
+                          <Pencil className="w-4 h-4" />
+                        </motion.button>
+                        <motion.button
+                          type="button"
+                          whileHover={prefersReducedMotion ? undefined : { scale: 1.08 }}
+                          whileTap={prefersReducedMotion ? undefined : { scale: 0.92 }}
+                          disabled={deletingId === exp.id}
+                          onClick={() => void handleDelete(exp)}
+                          aria-label={tr(`Supprimer ${exp.description}`, `حذف ${exp.description}`)}
+                          className="p-2 text-slate-400 hover:text-rose-700 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-500/10 rounded-lg transition-colors"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </motion.button>
+                      </div>
                     )}
                   </div>
                 </div>

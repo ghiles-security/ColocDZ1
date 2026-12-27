@@ -66,6 +66,21 @@ test('de la dépense partagée au remboursement confirmé', async ({ page }) => 
   // Le centime restant va à Rym (333,34) : son solde vaut 1000 - 333,34.
   await expect(page.getByText('+666.66 DZD').first()).toBeVisible();
 
+  // Rym corrige la dépense : le formulaire est prérempli, les soldes suivent.
+  await openTab(page, /Dépenses/);
+  await page.getByRole('button', { name: 'Modifier Courses E2E' }).click();
+  const edit = page.getByRole('dialog');
+  await expect(edit.getByRole('heading', { name: 'Modifier la dépense' })).toBeVisible();
+  await expect(edit.getByLabel('Montant et devise')).toHaveValue('1000.00');
+  await expect(edit.getByLabel('Omar Test')).toHaveValue('33.33');
+  await edit.getByLabel('Montant et devise').fill('2000');
+  await edit.getByRole('button', { name: 'Enregistrer les modifications' }).click();
+  await expect(page.getByText('2 000.00 DZD').first()).toBeVisible();
+  await page.getByRole('button', { name: 'Modifier Courses E2E' }).click();
+  await edit.getByLabel('Montant et devise').fill('1000');
+  await edit.getByRole('button', { name: 'Enregistrer les modifications' }).click();
+  await expect(edit).toBeHidden();
+
   // Omar propose son virement : montant prérempli, puis bouton bloqué.
   await logout(page);
   await login(page, omar);
