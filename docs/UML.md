@@ -112,6 +112,7 @@ classDiagram
   }
   class ExpenseService {
     +create(group_id, actor_id, data) Expense
+    +update(group_id, actor_id, expense_id, data) Expense
     +delete(group_id, actor_id, expense_id)
   }
   class SettlementService {
@@ -190,6 +191,49 @@ sequenceDiagram
   R-->>W: 201 Created
   W->>R: GET /api/groups/{id}
   R-->>W: soldes et plan recalculés
+```
+
+## 3 bis. Séquence : modifier une dépense
+
+```mermaid
+sequenceDiagram
+  autonumber
+  actor U as Membre
+  participant W as Frontend React
+  participant R as Route expenses.py
+  participant S as ExpenseService
+  participant X as ExchangeRateService
+  participant P as PostgreSQL
+  U->>W: Modifier montant, devise ou parts
+  W->>R: PUT /api/groups/{id}/expenses/{expense_id} (JWT)
+  alt Token absent ou invalide
+    R-->>W: 401
+  end
+  R->>S: update(group_id, actor_id, expense_id, data)
+  S->>P: Verifier groupe, membre et depense
+  alt Groupe/depense inconnu ou non-membre
+    S-->>W: 404 ou 403
+  end
+  alt Devise inchangee et aucun taux manuel
+    Note over S: Conserve le taux d'origine
+  else Devise modifiee ou taux manuel fourni
+    S->>X: get_rate(currency, manual_rate)
+    X-->>S: taux, date, source
+  end
+  S->>P: BEGIN, SELECT groupe FOR UPDATE
+  S->>P: Verifier droits (auteur, payeur ou createur)
+  alt Droits insuffisants
+    S-->>W: 403, transaction annulee
+  end
+  S->>S: convert_to_dzd() et compute_shares()
+  alt Donnees incoherentes
+    S-->>W: 422, transaction annulee
+  end
+  S->>P: UPDATE depense, replace_shares(), COMMIT
+  S-->>R: Expense
+  R-->>W: 200 OK
+  W->>R: GET /api/groups/{id}
+  R-->>W: soldes et plan recalcules
 ```
 
 ## 4. États-transitions : un règlement
