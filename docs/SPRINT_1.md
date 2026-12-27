@@ -18,7 +18,7 @@
 
 | Membre | Tâches | Preuves (PR, commits) |
 |---|---|---|
-| `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
+| Axcel HAMADOUCHE (Backend) | Structure de l'API (3 couches), vérification UML séquence et activité, authentification JWT/bcrypt et rôles, dépenses en centimes entiers, taux de change Frankfurter (cache 6 h, délai 4 s) | Code socle backend vérifié, `/docs` validé, `docs/UML.md` (diagrammes 3 et 5) |
 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
 | `[À COMPLÉTER]` | `[À COMPLÉTER]` | `[À COMPLÉTER]` |
 
