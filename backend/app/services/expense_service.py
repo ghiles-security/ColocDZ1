@@ -101,8 +101,12 @@ class ExpenseService:
             raise DomainValidationError("Le montant doit être strictement supérieur à 0.")
 
         # On garde le taux d'origine si la devise ne change pas et aucun taux manuel n'est fourni.
-        keep_rate = existing.original_currency == data.original_currency and data.manual_rate is None
-        fetched_rate = None if keep_rate else self._rates.get_rate(data.original_currency, data.manual_rate)
+        keep_rate = (
+            existing.original_currency == data.original_currency and data.manual_rate is None
+        )
+        fetched_rate = (
+            None if keep_rate else self._rates.get_rate(data.original_currency, data.manual_rate)
+        )
 
         _, member = self._groups.require_member(group_id, actor_id, lock=True)
         expense = self._expenses.find_in_group(group_id, expense_id)
