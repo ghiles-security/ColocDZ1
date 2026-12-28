@@ -4,6 +4,7 @@ from typing import Any
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import RedirectResponse
 
 from app.api.error_handlers import register_error_handlers
 from app.api.routes import auth, expenses, groups, health, settlements
@@ -34,6 +35,7 @@ def create_app() -> FastAPI:
         allow_headers=["Authorization", "Content-Type"],
     )
     register_error_handlers(app)
+    app.add_api_route("/", lambda: RedirectResponse("/docs"), include_in_schema=False)
     app.include_router(health.router)
     for module in (auth, groups, expenses, settlements):
         app.include_router(module.router, prefix="/api", responses=ERROR_RESPONSES)
