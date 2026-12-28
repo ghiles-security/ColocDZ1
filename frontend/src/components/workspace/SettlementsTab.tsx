@@ -8,6 +8,11 @@ import { useAction } from '../../hooks/useAction.ts';
 import { apiClient } from '../../services/apiClient.ts';
 import type { GroupDetailResponse, SettlementItem } from '../../types/coloc.ts';
 import { PAYMENT_METHOD_LABELS, formatMoney } from '../../utils/format.ts';
+import {
+  SETTLEMENT_FILTERS,
+  filterSettlements,
+  type SettlementFilter,
+} from '../../utils/settlements.ts';
 import { LuminousButton } from '../MotionPrimitives.tsx';
 
 interface SettlementsTabProps {
@@ -23,6 +28,8 @@ export function SettlementsTab({ groupDetail, onCreateSettlement }: SettlementsT
   const runAction = useAction();
   const prefersReducedMotion = useReducedMotion();
   const [pendingId, setPendingId] = useState<number | null>(null);
+  const [filter, setFilter] = useState<SettlementFilter>('ALL');
+  const visibleSettlements = filterSettlements(groupDetail.settlements, filter);
 
   async function handleTransition(settlement: SettlementItem, status: 'CONFIRME' | 'ANNULE') {
     setPendingId(settlement.id);
@@ -72,6 +79,30 @@ export function SettlementsTab({ groupDetail, onCreateSettlement }: SettlementsT
         </LuminousButton>
       </div>
 
+      {groupDetail.settlements.length > 0 && (
+        <div
+          role="group"
+          aria-label={tr('Filtrer par état', 'تصفية حسب الحالة')}
+          className="w-fit max-w-full flex items-center gap-1 p-1 bg-slate-100 dark:bg-white/[0.06] border border-slate-200/60 dark:border-white/10 rounded-xl overflow-x-auto"
+        >
+          {SETTLEMENT_FILTERS.map(({ value, fr, ar }) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={filter === value}
+              onClick={() => setFilter(value)}
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg whitespace-nowrap transition-colors ${
+                filter === value
+                  ? 'bg-white dark:bg-[#162420] text-slate-900 dark:text-white font-semibold shadow-xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+              }`}
+            >
+              {tr(fr, ar)} ({filterSettlements(groupDetail.settlements, value).length})
+            </button>
+          ))}
+        </div>
+      )}
+
       <div className="bg-white dark:bg-[#0e1715] border border-slate-200/90 dark:border-white/10 rounded-2xl overflow-hidden shadow-xs">
         {groupDetail.settlements.length === 0 ? (
           <div className="p-12 text-center text-sm text-slate-500 dark:text-slate-400">
@@ -80,9 +111,13 @@ export function SettlementsTab({ groupDetail, onCreateSettlement }: SettlementsT
               'لا توجد تسويات في هذه المجموعة حالياً.'
             )}
           </div>
+        ) : visibleSettlements.length === 0 ? (
+          <div className="p-12 text-center text-sm text-slate-500 dark:text-slate-400">
+            {tr('Aucun règlement dans cet état.', 'لا توجد تسويات بهذه الحالة.')}
+          </div>
         ) : (
           <div className="divide-y divide-slate-200 dark:divide-white/10">
-            {groupDetail.settlements.map((st, idx) => {
+            {visibleSettlements.map((st, idx) => {
               const isPending = st.status === 'PROPOSE';
               const canConfirm =
                 isPending && user.id !== st.fromUserId && (user.id === st.toUserId || isOwner);
