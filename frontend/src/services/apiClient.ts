@@ -15,6 +15,21 @@ import type {
   SupportedCurrency,
 } from '../types/coloc.ts';
 
+/** Contenu du formulaire de dépense, identique pour un ajout et une modification. */
+export interface ExpensePayload {
+  description: string;
+  category: ExpenseCategory;
+  paidByUserId: number;
+  originalCurrency: SupportedCurrency;
+  originalAmount: string;
+  expenseDate: string;
+  splitMode: SplitMode;
+  participantUserIds?: number[];
+  exactShares?: Array<{ userId: number; amountDzd: string }>;
+  percentageShares?: Array<{ userId: number; percentage: string }>;
+  manualRate?: string;
+}
+
 export class ApiError extends Error {
   readonly status: number;
 
@@ -143,24 +158,20 @@ export class ApiClient {
     return this.request(`/api/rates/convert?from=${from}`);
   }
 
-  async createExpense(
-    groupId: number,
-    payload: {
-      description: string;
-      category: ExpenseCategory;
-      paidByUserId: number;
-      originalCurrency: SupportedCurrency;
-      originalAmount: string;
-      expenseDate: string;
-      splitMode: SplitMode;
-      participantUserIds?: number[];
-      exactShares?: Array<{ userId: number; amountDzd: string }>;
-      percentageShares?: Array<{ userId: number; percentage: string }>;
-      manualRate?: string;
-    }
-  ): Promise<{ expense: ExpenseItem }> {
+  async createExpense(groupId: number, payload: ExpensePayload): Promise<{ expense: ExpenseItem }> {
     return this.request(`/api/groups/${groupId}/expenses`, {
       method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  }
+
+  async updateExpense(
+    groupId: number,
+    expenseId: number,
+    payload: ExpensePayload
+  ): Promise<{ expense: ExpenseItem }> {
+    return this.request(`/api/groups/${groupId}/expenses/${expenseId}`, {
+      method: 'PUT',
       body: JSON.stringify(payload),
     });
   }

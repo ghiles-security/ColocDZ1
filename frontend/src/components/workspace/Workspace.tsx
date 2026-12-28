@@ -5,7 +5,7 @@ import { useAuthenticatedUser } from '../../contexts/AuthContext.tsx';
 import { useGroups } from '../../contexts/GroupContext.tsx';
 import { usePreferences } from '../../contexts/PreferencesContext.tsx';
 import { useToasts } from '../../contexts/ToastContext.tsx';
-import type { DebtTransfer } from '../../types/coloc.ts';
+import type { DebtTransfer, ExpenseItem } from '../../types/coloc.ts';
 import { ExpenseModal } from '../ExpenseModal.tsx';
 import { GroupModal } from '../GroupModal.tsx';
 import { LuminousButton, WorkspaceSkeleton } from '../MotionPrimitives.tsx';
@@ -20,7 +20,9 @@ import { TopBar } from './TopBar.tsx';
 import type { WorkspaceTab } from './navigation.ts';
 
 type OpenModal =
-  { kind: 'group' } | { kind: 'expense' } | { kind: 'settlement'; transfer: DebtTransfer | null };
+  | { kind: 'group' }
+  | { kind: 'expense'; expense?: ExpenseItem }
+  | { kind: 'settlement'; transfer: DebtTransfer | null };
 
 /** Espace connecté : assemble la navigation, l'onglet actif et les fenêtres modales. */
 export function Workspace({ isServerWaking }: { isServerWaking: boolean }) {
@@ -160,6 +162,7 @@ export function Workspace({ isServerWaking }: { isServerWaking: boolean }) {
                     key={`expenses-${groupDetail.group.id}`}
                     groupDetail={groupDetail}
                     onCreateExpense={() => setModal({ kind: 'expense' })}
+                    onEditExpense={(expense) => setModal({ kind: 'expense', expense })}
                   />
                 )}
                 {activeTab === 'settlements' && (
@@ -195,8 +198,9 @@ export function Workspace({ isServerWaking }: { isServerWaking: boolean }) {
             key="modal-expense"
             groupId={groupDetail.group.id}
             members={groupDetail.members}
+            expense={modal.expense}
             onClose={closeModal}
-            onCreated={() => {
+            onSaved={() => {
               closeModal();
               pushToast(
                 'success',

@@ -3,9 +3,10 @@ import { AnimatePresence, motion } from 'motion/react';
 import { useEffect, useState, type FormEvent } from 'react';
 import { useAuthenticatedUser } from '../contexts/AuthContext.tsx';
 import { usePreferences } from '../contexts/PreferencesContext.tsx';
-import { ApiError, apiClient, errorMessage } from '../services/apiClient.ts';
+import { ApiError, apiClient, errorMessage, type ExpensePayload } from '../services/apiClient.ts';
 import type {
   ExpenseCategory,
+  ExpenseItem,
   GroupMember,
   RateConvertResponse,
   SplitMode,
@@ -27,8 +28,10 @@ import { LuminousButton } from './MotionPrimitives.tsx';
 interface ExpenseModalProps {
   groupId: number;
   members: GroupMember[];
+  /** Dépense à modifier. Absente : le formulaire crée une nouvelle dépense. */
+  expense?: ExpenseItem;
   onClose: () => void;
-  onCreated: () => void;
+  onSaved: () => void;
 }
 
 interface RateState {
@@ -44,26 +47,47 @@ const CURRENCIES: SupportedCurrency[] = ['DZD', 'EUR', 'USD', 'GBP', 'CAD', 'MAD
 const inputClass =
   'w-full px-3.5 py-2.5 text-sm bg-white dark:bg-[#080f0d] text-slate-900 dark:text-white border border-slate-300 dark:border-white/15 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600/25 focus:border-emerald-600 dark:focus:border-emerald-400 transition-all';
 
-export function ExpenseModal({ groupId, members, onClose, onCreated }: ExpenseModalProps) {
+export function ExpenseModal({ groupId, members, expense, onClose, onSaved }: ExpenseModalProps) {
   const { locale, tr } = usePreferences();
   const currentUserId = useAuthenticatedUser().id;
-  const [description, setDescription] = useState('');
-  const [category, setCategory] = useState<ExpenseCategory>('COURSES');
-  const [paidByUserId, setPaidByUserId] = useState<number>(currentUserId);
-  const [currency, setCurrency] = useState<SupportedCurrency>('DZD');
-  const [amountInput, setAmountInput] = useState('');
-  const [expenseDate, setExpenseDate] = useState(new Date().toISOString().slice(0, 10));
-  const [splitMode, setSplitMode] = useState<SplitMode>('EQUAL');
+  const shareOf = (userId: number) => expense?.shares.find((s) => s.userId === userId);
+  const [description, setDescription] = useState(expense?.description ?? '');
+  const [category, setCategory] = useState<ExpenseCategory>(expense?.category ?? 'COURSES');
+  const [paidByUserId, setPaidByUserId] = useState<number>(expense?.paidByUserId ?? currentUserId);
+  const [currency, setCurrency] = useState<SupportedCurrency>(expense?.originalCurrency ?? 'DZD');
+  const [amountInput, setAmountInput] = useState(
+    expense ? (expense.originalAmountCentimes / 100).toFixed(2) : ''
+  );
+  const [expenseDate, setExpenseDate] = useState(
+    expense?.expenseDate ?? new Date().toISOString().slice(0, 10)
+  );
+  const [splitMode, setSplitMode] = useState<SplitMode>(expense?.splitMode ?? 'EQUAL');
 
   const [selectedParticipants, setSelectedParticipants] = useState<number[]>(
-    members.map((m) => m.userId)
+    expense?.splitMode === 'EQUAL'
+      ? expense.shares.map((s) => s.userId)
+      : members.map((m) => m.userId)
   );
   const [exactAmounts, setExactAmounts] = useState<Record<number, string>>(() =>
-    Object.fromEntries(members.map((m) => [m.userId, '0.00']))
+    Object.fromEntries(
+      members.map((m) => [
+        m.userId,
+        expense?.splitMode === 'EXACT'
+          ? ((shareOf(m.userId)?.shareDzdCentimes ?? 0) / 100).toFixed(2)
+          : '0.00',
+      ])
+    )
   );
   const [percentages, setPercentages] = useState<Record<number, string>>(() => {
     const defaults = equalPercentages(members.length);
-    return Object.fromEntries(members.map((m, i) => [m.userId, defaults[i]]));
+    return Object.fromEntries(
+      members.map((m, i) => [
+        m.userId,
+        expense?.splitMode === 'PERCENTAGE'
+          ? ((shareOf(m.userId)?.percentageBps ?? 0) / 100).toFixed(2)
+          : defaults[i],
+      ])
+    );
   });
 
   const [rateState, setRateState] = useState<RateState | null>(null);
@@ -79,9 +103,13 @@ export function ExpenseModal({ groupId, members, onClose, onCreated }: ExpenseMo
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [onClose]);
 
+  /** Même règle que le serveur : sans changement de devise, le taux d'origine est conservé. */
+  const keptRate = expense?.originalCurrency === currency ? expense : null;
+  const mustFetchRate = currency !== 'DZD' && keptRate === null;
+
   // Le taux est demandé une fois par devise ; l'aperçu est ensuite calculé localement.
   useEffect(() => {
-    if (currency === 'DZD') return;
+    if (!mustFetchRate) return;
     let active = true;
     apiClient
       .getRate(currency)
@@ -96,15 +124,22 @@ export function ExpenseModal({ groupId, members, onClose, onCreated }: ExpenseMo
     return () => {
       active = false;
     };
-  }, [currency]);
+  }, [currency, mustFetchRate]);
 
-  const currentRate = rateState?.currency === currency ? rateState : null;
+  const currentRate = mustFetchRate && rateState?.currency === currency ? rateState : null;
+  const displayedRate = keptRate
+    ? {
+        rateMicros: keptRate.exchangeRateMicros,
+        rateSource: keptRate.rateSource,
+        rateDate: keptRate.rateDate,
+      }
+    : (currentRate?.rate ?? null);
   const isForeign = currency !== 'DZD';
-  const rateLoading = isForeign && currentRate === null;
+  const rateLoading = mustFetchRate && currentRate === null;
   const needsManualRate = isForeign && currentRate?.needsManualRate === true;
   const rateMicros = !isForeign
     ? 1_000_000
-    : (currentRate?.rate?.rateMicros ?? (needsManualRate ? parseRateMicros(manualRate) : null));
+    : (displayedRate?.rateMicros ?? (needsManualRate ? parseRateMicros(manualRate) : null));
 
   const amountCentimes = parseDecimalToCentimesClient(amountInput) ?? 0;
   const effectiveDzdCentimes = rateMicros ? convertToDzdCentimes(amountCentimes, rateMicros) : 0;
@@ -162,7 +197,7 @@ export function ExpenseModal({ groupId, members, onClose, onCreated }: ExpenseMo
 
     setSubmitting(true);
     try {
-      await apiClient.createExpense(groupId, {
+      const payload: ExpensePayload = {
         description,
         category,
         paidByUserId,
@@ -186,8 +221,10 @@ export function ExpenseModal({ groupId, members, onClose, onCreated }: ExpenseMo
               }))
             : undefined,
         manualRate: needsManualRate ? manualRate : undefined,
-      });
-      onCreated();
+      };
+      if (expense) await apiClient.updateExpense(groupId, expense.id, payload);
+      else await apiClient.createExpense(groupId, payload);
+      onSaved();
     } catch (err) {
       setError(errorMessage(err));
     } finally {
@@ -222,7 +259,9 @@ export function ExpenseModal({ groupId, members, onClose, onCreated }: ExpenseMo
               id="expense-modal-title"
               className="font-display text-lg font-bold text-slate-900 dark:text-white"
             >
-              {locale === 'fr' ? 'Nouvelle dépense partagée' : 'إضافة مصروف مشترك'}
+              {expense
+                ? tr('Modifier la dépense', 'تعديل المصروف')
+                : tr('Nouvelle dépense partagée', 'إضافة مصروف مشترك')}
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               {locale === 'fr'
@@ -377,14 +416,14 @@ export function ExpenseModal({ groupId, members, onClose, onCreated }: ExpenseMo
                   {rateLoading && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
                   <span>
                     {rateLoading && tr('Recherche du taux du jour…', 'جارٍ البحث عن سعر اليوم…')}
-                    {currentRate?.rate && (
+                    {displayedRate && (
                       <>
                         1 {currency} ={' '}
                         <strong className="font-mono-num">
-                          {(currentRate.rate.rateMicros / 1_000_000).toFixed(4)} DZD
+                          {(displayedRate.rateMicros / 1_000_000).toFixed(4)} DZD
                         </strong>{' '}
-                        · {RATE_SOURCE_LABELS[currentRate.rate.rateSource][locale]} (
-                        {currentRate.rate.rateDate})
+                        · {RATE_SOURCE_LABELS[displayedRate.rateSource][locale]} (
+                        {displayedRate.rateDate})
                       </>
                     )}
                     {currentRate?.message}
@@ -607,7 +646,9 @@ export function ExpenseModal({ groupId, members, onClose, onCreated }: ExpenseMo
             >
               {submitting
                 ? tr('Enregistrement…', 'جارٍ التسجيل…')
-                : tr('Enregistrer la dépense', 'تسجيل المصروف')}
+                : expense
+                  ? tr('Enregistrer les modifications', 'حفظ التعديلات')
+                  : tr('Enregistrer la dépense', 'تسجيل المصروف')}
             </LuminousButton>
           </div>
         </form>
