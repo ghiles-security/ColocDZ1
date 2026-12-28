@@ -37,6 +37,7 @@ export function ExpensesTab({ groupDetail, onCreateExpense, onEditExpense }: Exp
           exp.paidByFullName.toLowerCase().includes(query))
     );
   }, [groupDetail.expenses, search, categoryFilter]);
+  const filteredTotal = filteredExpenses.reduce((sum, exp) => sum + exp.amountDzdCentimes, 0);
 
   async function handleDelete(expense: ExpenseItem) {
     const question = tr(
@@ -147,6 +148,17 @@ export function ExpensesTab({ groupDetail, onCreateExpense, onEditExpense }: Exp
         </div>
       ) : (
         <div className="divide-y divide-slate-200 dark:divide-white/10">
+          <div className="px-5 sm:px-6 py-2.5 flex items-center justify-between gap-3 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-white/[0.03]">
+            <span>
+              {tr('Dépenses affichées :', 'المصاريف المعروضة:')} {filteredExpenses.length}
+            </span>
+            <span>
+              {tr('Total :', 'المجموع:')}{' '}
+              <strong className="font-mono-num text-slate-900 dark:text-white">
+                {formatMoney(filteredTotal, 'DZD')}
+              </strong>
+            </span>
+          </div>
           {filteredExpenses.map((exp, idx) => {
             const isExpanded = expandedId === exp.id;
             const canManage =
