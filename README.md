@@ -6,16 +6,15 @@ Application web pour colocataires et groupes d'étudiants : noter les dépenses 
 
 ## Équipe et liens
 
-> Les liens seront ajoutés après la mise en ligne.
 
 | | |
 |---|---|
 | Said Aghiles BENMOUMENE | Base de données, tests et mise en ligne |
 | Axcel HAMADOUCHE | Backend |
 | Rania SAIDI | Frontend |
-| Application (Vercel) | `[À COMPLÉTER : URL]` |
-| API (Render) | `[À COMPLÉTER : URL]` |
-| Documentation de l'API | `[À COMPLÉTER : URL de l'API]/docs` |
+| Application (Vercel) | https://colocdz-silk.vercel.app |
+| API (Render) | https://colocdz.onrender.com |
+| Documentation de l'API | https://colocdz.onrender.com/docs |
 | Tableau Kanban | `[À COMPLÉTER : lien public]` |
 
 ## Fonctionnalités
@@ -116,3 +115,4 @@ docs/                 UML, ADR, déploiement, sprints, conformité, soutenance
 ## Documentation
 
 [UML (6 diagrammes)](docs/UML.md) · [Décisions d'architecture](docs/ADR.md) · [Déploiement](docs/DEPLOYMENT.md) · [Sprint 1](docs/SPRINT_1.md) · [Sprint 2](docs/SPRINT_2.md) · [Conformité au sujet](docs/CONFORMITE.md) · [Préparer la soutenance](docs/SOUTENANCE.md)
+
