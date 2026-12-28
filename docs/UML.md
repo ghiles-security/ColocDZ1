@@ -26,10 +26,12 @@ flowchart LR
     U11("Exporter les dépenses en CSV")
     U12("Retirer un membre")
     U13("Supprimer le groupe")
+    U14("Modifier une dépense")
+    U15("Supprimer une dépense")
   end
 
   V --> U1
-  M --> U2 & U3 & U4 & U5 & U7 & U8 & U9 & U10 & U11
+  M --> U2 & U3 & U4 & U5 & U7 & U8 & U9 & U10 & U11 & U14 & U15
   O --> U12 & U13
   U6 -. "extend : devise étrangère" .-> U5
   U6 --> F

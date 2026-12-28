@@ -64,4 +64,4 @@ SQLAlchemy envoie les valeurs séparément de la requête. Il n'y a aucune conca
 La règle « ne pas dépasser la dette » dépend de plusieurs lignes et tables. Une contrainte CHECK ne voit qu'une ligne.
 
 **Quelles sont les limites du projet ?**
-Le compteur de connexions est en mémoire ; un token ne peut pas être révoqué avant 24 h ; une dépense se supprime mais ne se modifie pas ; il n'y a pas de réinitialisation du mot de passe ; les messages du serveur et l'écran de connexion restent en français.
+Le compteur de connexions est en mémoire ; un token ne peut pas être révoqué avant 24 h ; il n'y a pas de réinitialisation du mot de passe ; les messages du serveur et l'écran de connexion restent en français.
