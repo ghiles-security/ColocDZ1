@@ -15,7 +15,7 @@ Application web pour colocataires et groupes d'étudiants : noter les dépenses 
 | Application (Vercel) | https://colocdz-silk.vercel.app |
 | API (Render) | https://colocdz.onrender.com |
 | Documentation de l'API | https://colocdz.onrender.com/docs |
-| Tableau Kanban | `[À COMPLÉTER : lien public]` |
+| Tableau Kanban | https://github.com/users/ghiles-security/projects/1 |
 
 ## Fonctionnalités
 
